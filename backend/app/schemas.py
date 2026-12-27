@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator
 
 from app.models import OrderStatus
 
@@ -33,3 +33,18 @@ class RepairOrderRead(BaseModel):
     status: OrderStatus
     created_at: datetime
     updated_at: datetime
+
+class RepairOrderUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    customer_name: ShortText | None = None
+    customer_phone: Phone | None = None
+    bike: ShortText | None = None
+    issue_description: IssueDescription | None = None
+
+    @field_validator("*")
+    @classmethod
+    def reject_null(cls, value: str | None) -> str:
+        if value is None:
+            raise ValueError("Field cannot be null")
+        return value
