@@ -48,3 +48,8 @@ class RepairOrderUpdate(BaseModel):
         if value is None:
             raise ValueError("Field cannot be null")
         return value
+
+class RepairOrderStatusUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: OrderStatus
