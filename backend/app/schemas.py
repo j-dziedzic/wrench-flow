@@ -1,6 +1,9 @@
+from datetime import datetime
 from typing import Annotated
 
-from pydantic import BaseModel, StringConstraints
+from pydantic import BaseModel, ConfigDict, StringConstraints
+
+from app.models import OrderStatus
 
 
 ShortText = Annotated[
@@ -18,3 +21,15 @@ class RepairOrderCreate(BaseModel):
     customer_phone: Phone
     bike: ShortText
     issue_description: IssueDescription
+
+class RepairOrderRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    customer_name: str
+    customer_phone: str
+    bike: str
+    issue_description: str
+    status: OrderStatus
+    created_at: datetime
+    updated_at: datetime
