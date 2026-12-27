@@ -26,7 +26,7 @@ def create_repair_order(data: RepairOrderCreate, db: DbSession) -> RepairOrder:
 @router.get("", response_model=list[RepairOrderRead])
 def list_repair_orders(db: DbSession) -> Sequence[RepairOrder]:
     query = select(RepairOrder).order_by(RepairOrder.id.desc())
-    return db.scalar(query).all()
+    return db.scalars(query).all()
 
 @router.get("/{order_id}", response_model=RepairOrderRead)
 def get_repair_order(order_id: OrderId, db: DbSession) -> RepairOrder:
