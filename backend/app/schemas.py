@@ -6,10 +6,10 @@ from pydantic import BaseModel, StringConstraints
 ShortText = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=2, max_length=100)
 ]
-Phone = Annotated [
+Phone = Annotated[
     str, StringConstraints(strip_whitespace=True, pattern=r"^[0-9]{9}$")
 ]
-IssueDescription = Annotated [
+IssueDescription = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=10, max_length=1000)
 ]
 
